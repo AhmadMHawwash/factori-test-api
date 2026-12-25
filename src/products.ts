@@ -4,12 +4,12 @@ export type Product = {
   name: string;
   priceMinor: number;
   currency: 'SEK' | 'DKK';
-  inStock: boolean;
+  available: boolean;
 };
 
 const products: Product[] = [
-  { id: 'mug', name: 'Coffee mug', priceMinor: 12900, currency: 'SEK', inStock: true },
-  { id: 'lamp', name: 'Desk lamp', priceMinor: 34950, currency: 'DKK', inStock: false },
+  { id: 'mug', name: 'Coffee mug', priceMinor: 12900, currency: 'SEK', available: true },
+  { id: 'lamp', name: 'Desk lamp', priceMinor: 34950, currency: 'DKK', available: false },
 ];
 
 export function findProduct(id: string): Product | undefined {
