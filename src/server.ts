@@ -1,11 +1,17 @@
 import { createServer } from 'node:http';
 import { findProduct } from './products.ts';
 
-const allowedMethods = ['GET', 'HEAD'];
+const allowedMethods = ['GET', 'HEAD', 'OPTIONS'];
+const allow = allowedMethods.join(', ');
 
 export const server = createServer((req, res) => {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { allow });
+    res.end();
+    return;
+  }
   if (!allowedMethods.includes(req.method ?? '')) {
-    res.writeHead(405, { 'content-type': 'application/json', allow: allowedMethods.join(', ') });
+    res.writeHead(405, { 'content-type': 'application/json', allow });
     res.end(JSON.stringify({ error: 'method not allowed' }));
     return;
   }
