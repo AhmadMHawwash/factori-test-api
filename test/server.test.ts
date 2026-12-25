@@ -20,7 +20,7 @@ test('returns a product in the shape the contract promises', async () => {
     name: 'Coffee mug',
     priceMinor: 12900,
     currency: 'SEK',
-    available: true,
+    inStock: true,
   });
 });
 
@@ -32,7 +32,7 @@ test('reports a product that is out of stock', async () => {
     name: 'Desk lamp',
     priceMinor: 34950,
     currency: 'DKK',
-    available: false,
+    inStock: false,
   });
 });
 
