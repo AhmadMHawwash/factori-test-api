@@ -7,7 +7,7 @@ export type Product = {
 };
 
 const products: Product[] = [
-  { id: 'mug', name: 'Coffee mug', priceMinor: 12900, currency: 'SEK' },
+  { id: 'mug', name: 'Coffee mug', priceMinor: 129, currency: 'SEK' },
   { id: 'lamp', name: 'Desk lamp', priceMinor: 34950, currency: 'DKK' },
 ];
 
