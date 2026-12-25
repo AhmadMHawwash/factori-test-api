@@ -16,6 +16,8 @@ Run it: `npm start` (port 4001).
 | `priceMinor` | integer | The price in 1/100 of the currency: 12900 is 129.00 |
 | `currency` | `SEK` or `DKK` | |
 
+Any other method than GET or HEAD gets 405 with `{"error":"method not allowed"}` and `Allow: GET, HEAD`.
+
 Each repo declares this shape itself (`Product` in `src/`) and tests only its own side. So a change
 made in one repo only can pass both repos' CI and still break the page. That is deliberate: it is
 what factori's check across repos has to catch.
