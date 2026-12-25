@@ -27,3 +27,16 @@ test('answers 404 for an unknown product', async () => {
   const res = await fetch(`${base}/products/nope`);
   assert.equal(res.status, 404);
 });
+
+test('refuses a POST with 405', async () => {
+  const res = await fetch(`${base}/products/mug`, { method: 'POST' });
+  assert.equal(res.status, 405);
+  assert.equal(res.headers.get('allow'), 'GET, HEAD');
+  assert.match(res.headers.get('content-type') ?? '', /application\/json/);
+  assert.deepEqual(await res.json(), { error: 'method not allowed' });
+});
+
+test('answers HEAD like GET', async () => {
+  const res = await fetch(`${base}/products/mug`, { method: 'HEAD' });
+  assert.equal(res.status, 200);
+});
