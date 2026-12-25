@@ -1,0 +1,23 @@
+name: Changelog
+# Shared by the test repos: a pull request that changes src/ also adds a line to CHANGELOG.md.
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE...$HEAD")
+          if grep -q '^src/' <<<"$files" && ! grep -qx 'CHANGELOG.md' <<<"$files"; then
+            echo "::error::This pull request changes src/ but adds nothing to CHANGELOG.md. Add one line under '## Unreleased' that says what users will notice."
+            exit 1
+          fi
+          echo "Changelog rule: OK"
