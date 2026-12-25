@@ -31,7 +31,7 @@ test('answers 404 for an unknown product', async () => {
 test('refuses a POST with 405', async () => {
   const res = await fetch(`${base}/products/mug`, { method: 'POST' });
   assert.equal(res.status, 405);
-  assert.equal(res.headers.get('allow'), 'GET, HEAD');
+  assert.equal(res.headers.get('allow'), 'GET, HEAD, OPTIONS');
   assert.match(res.headers.get('content-type') ?? '', /application\/json/);
   assert.deepEqual(await res.json(), { error: 'method not allowed' });
 });
@@ -39,4 +39,11 @@ test('refuses a POST with 405', async () => {
 test('answers HEAD like GET', async () => {
   const res = await fetch(`${base}/products/mug`, { method: 'HEAD' });
   assert.equal(res.status, 200);
+});
+
+test('answers OPTIONS with 204 and the allowed methods', async () => {
+  const res = await fetch(`${base}/products/mug`, { method: 'OPTIONS' });
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get('allow'), 'GET, HEAD, OPTIONS');
+  assert.equal(await res.text(), '');
 });
