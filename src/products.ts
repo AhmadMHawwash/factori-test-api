@@ -4,10 +4,17 @@ export type Product = {
   name: string;
   priceMinor: number;
   currency: 'SEK' | 'DKK';
+  description?: string;
 };
 
 const products: Product[] = [
-  { id: 'mug', name: 'Coffee mug', priceMinor: 12900, currency: 'SEK' },
+  {
+    id: 'mug',
+    name: 'Coffee mug',
+    priceMinor: 12900,
+    currency: 'SEK',
+    description: 'A sturdy ceramic mug for your morning coffee.',
+  },
   { id: 'lamp', name: 'Desk lamp', priceMinor: 34950, currency: 'DKK' },
 ];
 
