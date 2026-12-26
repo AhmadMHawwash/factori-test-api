@@ -29,3 +29,5 @@ what factori's check across repos has to catch.
 request, as `lint`, `types` and `test`. Needs Node 22.18 or newer.
 
 Late note 1.
+
+Late note 2.
